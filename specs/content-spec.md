@@ -2,7 +2,7 @@
 
 ## Estado
 
-En revisión.
+Aprobada.
 
 ## Fuente de verdad
 

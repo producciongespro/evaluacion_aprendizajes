@@ -2,10 +2,11 @@
 
 ## Estado
 
-En revisión.
+Aprobada.
 
 ## Decisiones aprobadas de base
 
+- Node.js 24 o superior y npm como gestor de paquetes.
 - React con JavaScript y JSX.
 - Vite para desarrollo y compilación.
 - Tailwind CSS para estilos.
@@ -21,12 +22,12 @@ En revisión.
 
 ## Rutas previstas
 
-| Ruta | Página | Especificación |
-|---|---|---|
-| `/` | Inicio | `SPEC-001` |
-| `/orientaciones` | Catálogo | `SPEC-002` |
-| `/contacto` | Contacto | `SPEC-003` |
-| `*` | No encontrada | `SPEC-004` |
+| Ruta             | Página        | Especificación |
+| ---------------- | ------------- | -------------- |
+| `/`              | Inicio        | `SPEC-001`     |
+| `/orientaciones` | Catálogo      | `SPEC-002`     |
+| `/contacto`      | Contacto      | `SPEC-003`     |
+| `*`              | No encontrada | `SPEC-004`     |
 
 La estrategia de historial y la configuración del servidor se deben verificar antes del despliegue. Si el servidor no admite fallback de SPA, se documentará y aprobará una alternativa.
 
@@ -110,7 +111,6 @@ Los campos obligatorios y sus reglas se detallan en `content-spec.md`.
 
 ## Decisiones pendientes
 
-- Versión LTS de Node y gestor de paquetes oficial.
 - Identidad visual definitiva.
 - Estrategia de hosting y fallback de rutas.
 - Política de Analytics y consentimiento.

@@ -1,0 +1,19 @@
+import { Route, Routes } from 'react-router-dom';
+import { SiteLayout } from '@/layouts/SiteLayout';
+import { ContactPage } from '@/pages/ContactPage';
+import { HomePage } from '@/pages/HomePage';
+import { NotFoundPage } from '@/pages/NotFoundPage';
+import { ResourcesPage } from '@/pages/ResourcesPage';
+
+export function App() {
+  return (
+    <Routes>
+      <Route element={<SiteLayout />}>
+        <Route index element={<HomePage />} />
+        <Route path="orientaciones" element={<ResourcesPage />} />
+        <Route path="contacto" element={<ContactPage />} />
+        <Route path="*" element={<NotFoundPage />} />
+      </Route>
+    </Routes>
+  );
+}

@@ -1,0 +1,7 @@
+app/
+documentacion/
+dist/
+node_modules/
+playwright-report/
+test-results/
+app-F.zip

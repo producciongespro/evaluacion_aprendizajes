@@ -2,7 +2,7 @@
 
 ## Estado
 
-En revisión.
+Aprobada.
 
 ## Objetivo
 
@@ -24,6 +24,7 @@ Incluye portada, introducción institucional, declaración destacada y accesos p
 - Dado que una persona visita `/`, cuando termina la carga, entonces encuentra un `h1` con el nombre del servicio.
 - Dado que usa teclado, puede llegar y activar los accesos principales.
 - Dado un viewport móvil, el contenido no produce desplazamiento horizontal.
+- Dado un viewport móvil, el icono de la sección Nuestra labor conserva un contenedor compacto y no se extiende como una franja decorativa.
 - Las imágenes informativas poseen alternativa textual apropiada.
 
 ## Pruebas
@@ -37,3 +38,8 @@ Incluye portada, introducción institucional, declaración destacada y accesos p
 - Contenido institucional validado por la persona responsable.
 - Metadatos de la ruta definidos.
 - Criterios anteriores verificados.
+
+## Evidencia del incremento de refinamiento UI
+
+- El contenedor del icono de Nuestra labor conserva 68 px de ancho en la revisión móvil y no genera desbordamiento horizontal.
+- La ruta Inicio mantiene su identidad, contenido y CTA aprobados.

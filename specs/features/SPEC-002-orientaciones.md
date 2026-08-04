@@ -2,7 +2,7 @@
 
 ## Estado
 
-En revisión.
+Implementada.
 
 ## Objetivo
 
@@ -28,6 +28,10 @@ Incluye listado, tarjetas, metadatos básicos y apertura segura. No incluye carg
 - Cuando se abre un recurso externo en otra pestaña, el enlace aplica las medidas de seguridad definidas.
 - Todas las tarjetas tienen un nombre accesible y son operables con teclado.
 - La distribución se adapta a móvil, tableta y escritorio sin pérdida de información.
+- En móvil, las tarjetas mantienen una densidad de lectura media sin ocultar título, tipo, año, descripción, estado ni acción.
+- Cada tarjeta presenta una jerarquía documental reconocible: categoría, tipo y origen, año cuando exista, título, descripción y pie de acción o estado.
+- Las categorías se diferencian mediante rótulo, icono y acento visual; la comprensión no depende únicamente del color.
+- La acción principal permanece en una zona consistente al final de cada tarjeta.
 
 ## Pruebas
 
@@ -41,3 +45,17 @@ Incluye listado, tarjetas, metadatos básicos y apertura segura. No incluye carg
 - Vigencia de los 11 elementos heredados revisada.
 - Archivos renombrados y mapeados sin enlaces rotos.
 - Títulos y descripciones aprobados.
+
+## Evidencia de implementación
+
+- Siete PDF locales migrados con nombres normalizados y comprobación automática de existencia.
+- Once recursos modelados en `src/data/resources.js` y presentados mediante `ResourceCatalog` y `ResourceCard`.
+- El Decreto 40862 no vigente fue sustituido por la ficha oficial del Decreto 45509 vigente desde 2026.
+- El enlace de evaluación sumativa que devolvía 404 fue sustituido por un PDF oficial del MEP verificado.
+- La prueba comprensiva de cierre de ciclo permanece visible como temporalmente no disponible porque el enlace heredado devuelve 404 y no se confirmó un reemplazo accesible.
+- Pruebas unitarias, de componentes y E2E cubren inventario, archivos locales, tarjetas y estado no disponible.
+- El refinamiento responsive reduce espaciado y escala visual en móvil sin retirar metadatos, descripciones, estados ni acciones de los 11 recursos.
+- La revisión móvil confirma una sola columna, sin desplazamiento horizontal, y conserva acciones con altura táctil mínima.
+- Las 11 tarjetas adoptan una ficha documental con encabezado categórico, metadatos agrupados y pie consistente para acción o indisponibilidad.
+- Normativa, Evaluación, Instrumentos, Orientaciones e Institucional se distinguen mediante rótulo, icono y acento visual.
+- La revisión de escritorio confirma alturas alineadas por fila; la revisión móvil conserva 343 px de ancho útil sin desbordamiento ni pérdida de contenido.
