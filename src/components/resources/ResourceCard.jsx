@@ -1,147 +1,150 @@
 import PropTypes from 'prop-types';
 import clsx from 'clsx';
-import {
-  BookOpenCheck,
-  Building2,
-  ExternalLink,
-  FileDown,
-  FileText,
-  Scale,
-} from 'lucide-react';
-import { ResourceTypeBadge } from './ResourceTypeBadge';
-
-const categoryIcons = {
-  evaluacion: BookOpenCheck,
-  institucional: Building2,
-  instrumentos: FileText,
-  normativa: Scale,
-  orientaciones: BookOpenCheck,
-};
 
 const categoryPresentation = {
   evaluacion: {
-    accent: 'bg-brand-600',
-    icon: 'bg-brand-50 text-brand-800',
-    label: 'Evaluación',
-    labelColor: 'text-brand-800',
+    accent:
+      'border-learning-teal-600 bg-learning-teal-100 text-learning-teal-800',
+    orbit: 'border-learning-teal-200',
+    triangle: 'border-t-learning-teal-600',
   },
   institucional: {
-    accent: 'bg-slate-500',
-    icon: 'bg-slate-100 text-slate-700',
-    label: 'Institucional',
-    labelColor: 'text-slate-700',
+    accent: 'border-learning-sky-600 bg-learning-sky-100 text-learning-sky-800',
+    orbit: 'border-learning-sky-200',
+    triangle: 'border-t-learning-sky-600',
   },
   instrumentos: {
-    accent: 'bg-teal-600',
-    icon: 'bg-teal-50 text-teal-800',
-    label: 'Instrumentos',
-    labelColor: 'text-teal-800',
+    accent:
+      'border-learning-emerald-600 bg-learning-emerald-100 text-learning-teal-800',
+    orbit: 'border-learning-emerald-200',
+    triangle: 'border-t-learning-emerald-600',
   },
   normativa: {
-    accent: 'bg-amber-500',
-    icon: 'bg-amber-50 text-amber-900',
-    label: 'Normativa',
-    labelColor: 'text-amber-900',
+    accent: 'border-learning-amber-500 bg-learning-amber-100 text-amber-900',
+    orbit: 'border-learning-amber-200',
+    triangle: 'border-t-learning-amber-500',
   },
   orientaciones: {
-    accent: 'bg-indigo-500',
-    icon: 'bg-indigo-50 text-indigo-800',
-    label: 'Orientaciones',
-    labelColor: 'text-indigo-800',
+    accent:
+      'border-learning-indigo-500 bg-learning-indigo-100 text-learning-indigo-700',
+    orbit: 'border-learning-indigo-200',
+    triangle: 'border-t-learning-indigo-500',
   },
 };
 
 const defaultPresentation = {
-  accent: 'bg-brand-600',
-  icon: 'bg-brand-50 text-brand-800',
-  label: 'Recurso',
-  labelColor: 'text-brand-800',
+  accent: 'border-brand-600 bg-brand-100 text-brand-800',
+  orbit: 'border-brand-200',
+  triangle: 'border-t-brand-600',
 };
 
-export function ResourceCard({ resource }) {
-  const Icon = categoryIcons[resource.category] ?? FileText;
+function getTitleStyle(title) {
+  if (title.length > 52) {
+    return { fontSize: '0.76rem' };
+  }
+
+  if (title.length > 38) {
+    return { fontSize: '0.86rem' };
+  }
+
+  if (title.length > 26) {
+    return { fontSize: '0.98rem' };
+  }
+
+  return { fontSize: '1.12rem' };
+}
+
+export function ResourceCard({ onPreviewPdf, resource }) {
   const isExternal = resource.source === 'external';
+  const isPdf = resource.fileType === 'pdf';
   const isUnavailable = resource.status === 'unavailable';
-  const ActionIcon = isExternal ? ExternalLink : FileDown;
   const action = isExternal ? 'Abrir recurso externo' : 'Abrir documento';
   const presentation =
     categoryPresentation[resource.category] ?? defaultPresentation;
+  const circleClasses = clsx(
+    'relative mx-auto flex aspect-square w-44 items-center justify-center rounded-full border-[18px] bg-white p-5 text-center shadow-[0_18px_34px_rgba(15,23,42,0.12),inset_0_-4px_0_rgba(15,23,42,0.08)] transition duration-300 motion-reduce:transition-none sm:w-48',
+    presentation.accent,
+  );
+  const circleTitle = (
+    <h2
+      className="max-w-[7.4rem] text-balance font-black leading-[1.05] text-slate-950"
+      style={getTitleStyle(resource.title)}
+    >
+      {resource.title}
+    </h2>
+  );
 
   return (
-    <article className="group flex h-full flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm transition hover:-translate-y-0.5 hover:border-slate-300 hover:shadow-lg motion-reduce:transform-none motion-reduce:transition-none">
-      <div className={clsx('h-1.5 w-full', presentation.accent)} />
-      <div className="flex flex-1 flex-col p-5 sm:p-6">
-        <div className="flex items-start justify-between gap-3">
-          <div className="flex min-w-0 items-center gap-3">
-            <span
-              className={clsx('shrink-0 rounded-xl p-3', presentation.icon)}
-            >
-              <Icon size={27} strokeWidth={1.7} aria-hidden="true" />
-            </span>
-            <div className="min-w-0">
-              <p
-                className={clsx(
-                  'text-xs font-bold uppercase tracking-[0.12em]',
-                  presentation.labelColor,
-                )}
-              >
-                {presentation.label}
-              </p>
-              {resource.year && (
-                <p className="mt-1 text-sm font-medium text-slate-500">
-                  Año {resource.year}
-                </p>
-              )}
-            </div>
-          </div>
-          <ResourceTypeBadge
-            fileType={resource.fileType}
-            source={resource.source}
-            status={resource.status}
-          />
-        </div>
-        <div className="mt-5 flex-1">
-          <h2 className="text-xl font-bold leading-snug text-slate-950">
-            {resource.title}
-          </h2>
-          <p className="mt-3 leading-7 text-slate-600">
-            {resource.description}
-          </p>
-        </div>
-      </div>
-      <footer
-        className={clsx(
-          'border-t px-5 py-3.5 transition-colors sm:px-6',
-          isUnavailable
-            ? 'border-red-200 bg-red-50'
-            : 'border-slate-200 bg-slate-50 group-hover:bg-brand-50',
-        )}
-      >
+    <article className="group flex h-full flex-col items-center text-center">
+      <div className="relative">
+        <span
+          className={clsx(
+            'absolute -inset-3 rounded-full border opacity-80',
+            presentation.orbit,
+          )}
+          aria-hidden="true"
+        />
         {isUnavailable ? (
-          <p
-            className="flex min-h-11 items-center font-semibold text-red-900"
-            role="status"
+          <div className={circleClasses}>{circleTitle}</div>
+        ) : isPdf ? (
+          <button
+            className={clsx(
+              circleClasses,
+              'hover:-translate-y-1 hover:rotate-2 hover:shadow-[0_24px_42px_rgba(15,23,42,0.18),inset_0_-4px_0_rgba(15,23,42,0.08)] focus-visible:-translate-y-1 focus-visible:rotate-2 motion-reduce:transform-none',
+            )}
+            type="button"
+            onClick={() => onPreviewPdf(resource)}
+            aria-label={`${action}: ${resource.title}`}
           >
-            Recurso temporalmente no disponible
-          </p>
+            {circleTitle}
+          </button>
         ) : (
           <a
-            className="flex min-h-11 w-full items-center justify-between gap-3 rounded-md font-bold text-brand-800 underline-offset-4 group-hover:underline"
+            className={clsx(
+              circleClasses,
+              'hover:-translate-y-1 hover:rotate-2 hover:shadow-[0_24px_42px_rgba(15,23,42,0.18),inset_0_-4px_0_rgba(15,23,42,0.08)] focus-visible:-translate-y-1 focus-visible:rotate-2 motion-reduce:transform-none',
+            )}
             href={resource.url}
             target="_blank"
             rel="noreferrer noopener"
             aria-label={`${action}: ${resource.title}`}
           >
-            <span>{action}</span>
-            <ActionIcon className="shrink-0" size={19} aria-hidden="true" />
+            {circleTitle}
           </a>
         )}
-      </footer>
+        <span
+          className={clsx(
+            'absolute left-1/2 top-4 h-0 w-0 -translate-x-1/2 border-x-[14px] border-t-[18px] border-x-transparent',
+            presentation.triangle,
+          )}
+          aria-hidden="true"
+        />
+        <span
+          className={clsx(
+            'absolute bottom-4 left-1/2 h-0 w-0 -translate-x-1/2 rotate-180 border-x-[14px] border-t-[18px] border-x-transparent',
+            presentation.triangle,
+          )}
+          aria-hidden="true"
+        />
+      </div>
+
+      <div className="mt-6 flex flex-1 flex-col items-center">
+        <p className="max-w-sm flex-1 text-pretty leading-7 text-slate-600">
+          {resource.description}
+        </p>
+
+        {isUnavailable ? (
+          <p className="mt-4 font-semibold text-red-900" role="status">
+            Recurso temporalmente no disponible
+          </p>
+        ) : null}
+      </div>
     </article>
   );
 }
 
 ResourceCard.propTypes = {
+  onPreviewPdf: PropTypes.func.isRequired,
   resource: PropTypes.shape({
     category: PropTypes.string.isRequired,
     description: PropTypes.string.isRequired,

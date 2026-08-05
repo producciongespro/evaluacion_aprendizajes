@@ -48,6 +48,15 @@ No introducir TypeScript, backend, base de datos, Bootstrap, jQuery, Font Awesom
 - No modificar ni borrar archivos del sistema heredado salvo que una especificación lo autorice.
 - Preservar cambios del usuario que no pertenezcan a la tarea.
 
+## Reglas de trabajo
+
+- No ejecutar verificaciones exhaustivas, capturas visuales, pruebas E2E ni compilaciones completas por defecto en cada cambio menor.
+- Ejecutar verificaciones exhaustivas cuando la persona usuaria lo solicite explícitamente, cuando indique que un cambio no se ejecutó o no se visualiza correctamente, o cuando el riesgo del cambio lo requiera para confirmar el resultado.
+- Para cambios pequeños de estilo o documentación, realizar una verificación ligera acorde al alcance e indicar claramente qué verificaciones no se ejecutaron.
+- Mantener las aplicaciones, mensajes de interfaz, documentación funcional y textos visibles en idioma español, salvo nombres técnicos, rutas, comandos, APIs o marcas.
+- Mantener todos los archivos de texto en UTF-8 y no propagar mojibake; si se detectan tildes, eñes, signos o caracteres reemplazados por secuencias corruptas de codificación, corregirlos antes de cerrar la tarea.
+- Antes de cerrar cambios que afecten contenido visible o documentación, realizar una revisión ortográfica básica y corregir errores evidentes de tildes, signos, concordancia y puntuación.
+
 ## Reglas SDD
 
 - No implementar requisitos de producto ausentes o ambiguos.

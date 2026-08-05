@@ -27,10 +27,23 @@ test('navigates through the main public routes', async ({ page }) => {
   await expect(page).toHaveTitle('Documentos y orientaciones | MEP');
   await expect(page.getByRole('article')).toHaveCount(11);
   await expect(
-    page.getByRole('link', {
+    page.getByRole('button', {
       name: /Abrir documento: Evaluación diagnóstica/i,
     }),
+  ).toBeVisible();
+  await page
+    .getByRole('button', {
+      name: /Abrir documento: Evaluación diagnóstica/i,
+    })
+    .click();
+  await expect(page.getByRole('dialog')).toBeVisible();
+  await expect(
+    page.getByRole('link', {
+      name: /Descargar PDF: Evaluación diagnóstica/i,
+    }),
   ).toHaveAttribute('href', '/documents/evaluacion-diagnostica.pdf');
+  await page.getByRole('button', { name: 'Cerrar visor PDF' }).click();
+  await expect(page.getByRole('dialog')).toBeHidden();
   await expect(
     page.getByText('Recurso temporalmente no disponible'),
   ).toBeVisible();

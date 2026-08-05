@@ -43,3 +43,4 @@ Incluye portada, introducción institucional, declaración destacada y accesos p
 
 - El contenedor del icono de Nuestra labor conserva 68 px de ancho en la revisión móvil y no genera desbordamiento horizontal.
 - La ruta Inicio mantiene su identidad, contenido y CTA aprobados.
+- La ruta Inicio adopta la paleta compartida del sitio mediante acentos circulares teal, ámbar, índigo y celeste, sin modificar contenido ni navegación aprobados.

@@ -2,16 +2,21 @@ import { useState } from 'react';
 import { Menu, X } from 'lucide-react';
 import { NavLink } from 'react-router-dom';
 import clsx from 'clsx';
+import calificameLogo from '@/assets/calificame_marcagua.png';
 import mepLogo from '@/assets/logotipoMEP.png';
-import { navigationItems } from '@/data/navigation';
+import { externalNavigationItems, navigationItems } from '@/data/navigation';
 
 const linkClasses = ({ isActive }) =>
   clsx(
-    'rounded-md px-4 py-3 text-base font-semibold transition-colors',
+    'relative inline-flex min-h-12 items-center rounded-lg px-4 py-3 text-base font-semibold transition duration-200 motion-reduce:transition-none',
+    'after:absolute after:inset-x-4 after:bottom-2 after:h-0.5 after:rounded-full after:transition-opacity after:duration-200 motion-reduce:after:transition-none',
     isActive
-      ? 'bg-brand-100 text-brand-900'
-      : 'text-slate-700 hover:bg-brand-50 hover:text-brand-900',
+      ? 'bg-learning-sky-100 text-brand-900 shadow-sm after:bg-learning-teal-600 after:opacity-100'
+      : 'text-slate-700 after:bg-learning-teal-600 after:opacity-0 hover:bg-slate-50 hover:text-brand-900 hover:after:opacity-100',
   );
+
+const externalLinkClasses =
+  'inline-flex rounded-md p-1 transition-colors hover:bg-brand-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-800';
 
 export function Header() {
   const [isOpen, setIsOpen] = useState(false);
@@ -48,12 +53,28 @@ export function Header() {
           </button>
           <div
             id="main-navigation"
-            className="hidden items-center gap-2 md:flex"
+            className="hidden items-center gap-1.5 rounded-xl border border-slate-100 bg-white/80 p-1 md:flex"
           >
             {navigationItems.map((item) => (
               <NavLink key={item.to} to={item.to} className={linkClasses}>
                 {item.label}
               </NavLink>
+            ))}
+            {externalNavigationItems.map((item) => (
+              <a
+                key={item.url}
+                href={item.url}
+                className={externalLinkClasses}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${item.label} (abre en una pestaña nueva)`}
+              >
+                <img
+                  src={calificameLogo}
+                  alt={item.imageAlt}
+                  className="h-12 w-auto object-contain sm:h-14"
+                />
+              </a>
             ))}
           </div>
         </div>
@@ -68,6 +89,23 @@ export function Header() {
               >
                 {item.label}
               </NavLink>
+            ))}
+            {externalNavigationItems.map((item) => (
+              <a
+                key={item.url}
+                href={item.url}
+                className={externalLinkClasses}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${item.label} (abre en una pestaña nueva)`}
+                onClick={() => setIsOpen(false)}
+              >
+                <img
+                  src={calificameLogo}
+                  alt={item.imageAlt}
+                  className="h-12 w-auto object-contain"
+                />
+              </a>
             ))}
           </div>
         )}

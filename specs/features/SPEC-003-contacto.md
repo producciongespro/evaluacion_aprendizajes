@@ -37,3 +37,4 @@ Incluye teléfono, correo y enlaces aprobados. No incluye formulario de contacto
 
 - Los vínculos `tel:` y `mailto:` conservan sus destinos y ahora presentan agrupación visual, icono, hover, foco y estado activo coherentes.
 - En móvil, ambas tarjetas mantienen 94 px de alto, reflujo correcto y ausencia de desbordamiento horizontal.
+- La ruta Contacto adopta la paleta compartida del sitio mediante acentos circulares teal y celeste, conservando destinos `tel:` y `mailto:`.

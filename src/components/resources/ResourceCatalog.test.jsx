@@ -1,4 +1,4 @@
-import { render, screen, within } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { resources } from '@/data/resources';
 import { ResourceCatalog } from './ResourceCatalog';
@@ -12,22 +12,20 @@ describe('ResourceCatalog', () => {
       screen.getByRole('heading', { name: 'Evaluación diagnóstica' }),
     ).toBeInTheDocument();
     expect(
-      screen.getByRole('link', {
+      screen.getByRole('button', {
         name: /abrir documento: evaluación diagnóstica/i,
       }),
-    ).toHaveAttribute('href', '/documents/evaluacion-diagnostica.pdf');
-
-    const regulationCard = screen
-      .getByRole('heading', {
-        name: 'Reglamento de Evaluación de los Aprendizajes y de la Conducta',
-      })
-      .closest('article');
-
-    expect(within(regulationCard).getByText('Normativa')).toBeInTheDocument();
-    expect(within(regulationCard).getByText('Año 2026')).toBeInTheDocument();
-    expect(
-      within(regulationCard).getByText('Sitio web externo'),
     ).toBeInTheDocument();
+    expect(
+      screen.getByRole('link', {
+        name: /abrir recurso externo: ministerio de educación pública/i,
+      }),
+    ).toHaveAttribute('href', 'https://www.mep.go.cr/');
+
+    expect(screen.queryByText('Normativa')).not.toBeInTheDocument();
+    expect(screen.queryByText('Año 2026')).not.toBeInTheDocument();
+    expect(screen.queryByText('Sitio web externo')).not.toBeInTheDocument();
+    expect(screen.queryByText('Abrir documento')).not.toBeInTheDocument();
   });
 
   it('shows an explicit empty state', () => {
@@ -36,5 +34,29 @@ describe('ResourceCatalog', () => {
     expect(screen.getByRole('status')).toHaveTextContent(
       'No hay recursos disponibles',
     );
+  });
+
+  it('opens available PDF resources in a modal with download and close actions', () => {
+    render(<ResourceCatalog resources={resources} />);
+
+    fireEvent.click(
+      screen.getByRole('button', {
+        name: /abrir documento: evaluación diagnóstica/i,
+      }),
+    );
+
+    expect(screen.getByRole('dialog')).toBeInTheDocument();
+    expect(
+      screen.getByTitle('Vista previa PDF: Evaluación diagnóstica'),
+    ).toHaveAttribute('src', '/documents/evaluacion-diagnostica.pdf');
+    expect(
+      screen.getByRole('link', {
+        name: /descargar pdf: evaluación diagnóstica/i,
+      }),
+    ).toHaveAttribute('href', '/documents/evaluacion-diagnostica.pdf');
+
+    fireEvent.click(screen.getByRole('button', { name: 'Cerrar visor PDF' }));
+
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
   });
 });

@@ -4,16 +4,16 @@
 
 | Requisito | Especificación        | Implementación                       | Verificación                       | Estado                                                    |
 | --------- | --------------------- | ------------------------------------ | ---------------------------------- | --------------------------------------------------------- |
-| FR-001    | SPEC-001              | `HomePage`                           | RTL + Playwright                   | Refinamiento responsive verificado; contenido pendiente   |
-| FR-002    | SPEC-002              | `ResourcesPage`, `ResourceCatalog`   | RTL + Playwright                   | Ficha documental institucional verificada                 |
-| FR-003    | SPEC-002              | `ResourceCard`, `ResourceTypeBadge`  | RTL + Playwright                   | Jerarquía, categorías y pie de acción verificados         |
-| FR-004    | SPEC-004              | `App`, `SiteLayout`, `Header`        | RTL + Playwright                   | Proporción y títulos por ruta verificados                 |
-| FR-005    | SPEC-003              | `ContactPage`                        | RTL + Playwright                   | Affordance verificado; vigencia pendiente                 |
+| FR-001    | SPEC-001              | `HomePage`                           | RTL + Playwright                   | Paleta compartida aplicada; contenido pendiente           |
+| FR-002    | SPEC-002              | `ResourcesPage`, `ResourceCatalog`   | RTL + Playwright                   | Módulos circulares de orientaciones verificados           |
+| FR-003    | SPEC-002              | `ResourceCard`, `PdfPreviewModal`    | RTL + Playwright                   | PDF en modal, descarga y cierre verificados               |
+| FR-004    | SPEC-004              | `App`, `SiteLayout`, `Header`        | RTL + Playwright                   | Navegación con paleta compartida verificada               |
+| FR-005    | SPEC-003              | `ContactPage`                        | RTL + Playwright                   | Paleta compartida y affordance verificados                |
 | FR-006    | SPEC-003              | `Footer`, `navigation.js`            | RTL + Playwright                   | Implementación parcial                                    |
 | FR-007    | SPEC-004              | `NotFoundPage`                       | RTL + Playwright                   | Implementado y probado                                    |
 | FR-008    | SPEC-005              | Adaptador/configuración de Analytics | Vitest + Playwright                | Pendiente                                                 |
 | FR-009    | SPEC-002              | Estado de recurso no disponible      | RTL + Playwright                   | Implementado y probado                                    |
-| FR-010    | SPEC-005              | Enlace configurable de Califícame    | RTL + Playwright                   | Pendiente                                                 |
+| FR-010    | SPEC-005              | `Header`, `navigation.js`            | RTL                                | Enlace Califícame aprobado en encabezado                  |
 | NFR-001   | Todas                 | Foco global y estados interactivos   | Revisión + auditoría + Playwright  | Foco dual y estados verificados                           |
 | NFR-002   | Todas                 | Tailwind mobile-first                | Playwright visual/manual           | Refinamiento responsive verificado                        |
 | NFR-003   | Arquitectura          | Configuración y frontend             | Matriz de navegadores + Playwright | Prueba inicial en Chromium                                |

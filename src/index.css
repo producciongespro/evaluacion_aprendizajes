@@ -7,6 +7,29 @@
   --color-brand-700: #07619a;
   --color-brand-800: #0a527f;
   --color-brand-900: #0e4569;
+  --color-learning-teal-50: #ecfdf9;
+  --color-learning-teal-100: #c8f7ee;
+  --color-learning-teal-200: #a6eee3;
+  --color-learning-teal-600: #009f8a;
+  --color-learning-teal-700: #007f70;
+  --color-learning-teal-800: #00665c;
+  --color-learning-emerald-50: #ecfdf5;
+  --color-learning-emerald-100: #d1fae5;
+  --color-learning-emerald-200: #a7f3d0;
+  --color-learning-emerald-600: #009a63;
+  --color-learning-amber-100: #fff0c2;
+  --color-learning-amber-200: #ffe08a;
+  --color-learning-amber-400: #f6a609;
+  --color-learning-amber-500: #e89600;
+  --color-learning-indigo-100: #e6e8ff;
+  --color-learning-indigo-200: #cfd3ff;
+  --color-learning-indigo-500: #625cff;
+  --color-learning-indigo-700: #4641d9;
+  --color-learning-sky-50: #eef9ff;
+  --color-learning-sky-100: #d8f0ff;
+  --color-learning-sky-200: #b9e4ff;
+  --color-learning-sky-600: #0b93d1;
+  --color-learning-sky-800: #075f88;
 }
 
 @layer base {

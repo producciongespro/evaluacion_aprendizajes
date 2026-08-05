@@ -19,6 +19,16 @@ describe('App routes', () => {
         name: /evaluación de los aprendizajes/i,
       }),
     ).toBeInTheDocument();
+    const calificameLink = screen.getByRole('link', {
+      name: /califícame/i,
+    });
+
+    expect(calificameLink).toHaveAttribute(
+      'href',
+      'https://recursos.mep.go.cr/0_calificame/app/index.html?id_app=27',
+    );
+    expect(calificameLink).toHaveAttribute('target', '_blank');
+    expect(calificameLink).toHaveAttribute('rel', 'noopener noreferrer');
     expect(document.title).toBe('Evaluación de los Aprendizajes | MEP');
   });
 

@@ -4,6 +4,14 @@ export const navigationItems = [
   { label: 'Contacto', to: '/contacto' },
 ];
 
+export const externalNavigationItems = [
+  {
+    label: 'Califícame',
+    imageAlt: 'Califica este recurso',
+    url: 'https://recursos.mep.go.cr/0_calificame/app/index.html?id_app=27',
+  },
+];
+
 export const routeTitles = {
   '/': 'Evaluación de los Aprendizajes | MEP',
   '/orientaciones': 'Documentos y orientaciones | MEP',

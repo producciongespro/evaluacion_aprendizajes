@@ -1,7 +1,11 @@
 import PropTypes from 'prop-types';
+import { useState } from 'react';
+import { PdfPreviewModal } from './PdfPreviewModal';
 import { ResourceCard } from './ResourceCard';
 
 export function ResourceCatalog({ resources }) {
+  const [previewResource, setPreviewResource] = useState(null);
+
   if (resources.length === 0) {
     return (
       <p
@@ -14,11 +18,21 @@ export function ResourceCatalog({ resources }) {
   }
 
   return (
-    <div className="grid gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
-      {resources.map((resource) => (
-        <ResourceCard key={resource.id} resource={resource} />
-      ))}
-    </div>
+    <>
+      <div className="grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+        {resources.map((resource) => (
+          <ResourceCard
+            key={resource.id}
+            resource={resource}
+            onPreviewPdf={setPreviewResource}
+          />
+        ))}
+      </div>
+      <PdfPreviewModal
+        resource={previewResource}
+        onClose={() => setPreviewResource(null)}
+      />
+    </>
   );
 }
 

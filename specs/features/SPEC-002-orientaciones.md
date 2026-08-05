@@ -25,13 +25,16 @@ Incluye listado, tarjetas, metadatos básicos y apertura segura. No incluye carg
 
 - Dado el inventario aprobado, el catálogo presenta todos sus elementos una sola vez.
 - Cuando se activa un PDF local, su URL responde al archivo esperado.
+- Cuando se activa un PDF disponible, se abre un modal con vista previa embebida, botón de descarga con icono y botón de cierre con icono.
 - Cuando se abre un recurso externo en otra pestaña, el enlace aplica las medidas de seguridad definidas.
 - Todas las tarjetas tienen un nombre accesible y son operables con teclado.
 - La distribución se adapta a móvil, tableta y escritorio sin pérdida de información.
-- En móvil, las tarjetas mantienen una densidad de lectura media sin ocultar título, tipo, año, descripción, estado ni acción.
-- Cada tarjeta presenta una jerarquía documental reconocible: categoría, tipo y origen, año cuando exista, título, descripción y pie de acción o estado.
-- Las categorías se diferencian mediante rótulo, icono y acento visual; la comprensión no depende únicamente del color.
-- La acción principal permanece en una zona consistente al final de cada tarjeta.
+- En móvil, las tarjetas mantienen una densidad de lectura limpia sin ocultar título, descripción ni estado de disponibilidad.
+- Cada tarjeta presenta una jerarquía documental reconocible mediante título, descripción y estado cuando aplica.
+- Las categorías se diferencian mediante acento visual, sin mostrar metadatos administrativos en la superficie de la tarjeta.
+- La acción principal se concentra en el módulo circular interactivo y conserva un nombre accesible.
+- El refinamiento visual aprobado presenta cada recurso mediante un módulo circular interactivo con título centrado, acentos visuales y descripción asociada.
+- Las animaciones del catálogo son sutiles, operables con teclado y respetan `prefers-reduced-motion`.
 
 ## Pruebas
 
@@ -59,3 +62,6 @@ Incluye listado, tarjetas, metadatos básicos y apertura segura. No incluye carg
 - Las 11 tarjetas adoptan una ficha documental con encabezado categórico, metadatos agrupados y pie consistente para acción o indisponibilidad.
 - Normativa, Evaluación, Instrumentos, Orientaciones e Institucional se distinguen mediante rótulo, icono y acento visual.
 - La revisión de escritorio confirma alturas alineadas por fila; la revisión móvil conserva 343 px de ancho útil sin desbordamiento ni pérdida de contenido.
+- La revisión de refinamiento visual sustituye la ficha rectangular por módulos circulares inspirados en la referencia aprobada, sin agregar bibliotecas de animación.
+- La revisión de limpieza visual retira los metadatos visibles de categoría, tipo, año y texto de acción; el círculo conserva la apertura segura y el nombre accesible.
+- La revisión del visor PDF abre documentos disponibles en un modal accesible con descarga y cierre mediante iconos.

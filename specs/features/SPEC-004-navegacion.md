@@ -37,3 +37,4 @@ Permitir navegación consistente entre páginas y responder correctamente ante r
 - Las opciones de escritorio poseen 48 px de alto y el control del menú móvil mide 48 por 48 px.
 - Inicio, Orientaciones, Contacto y la ruta 404 actualizan el título del documento y cuentan con pruebas unitarias y E2E.
 - El foco dual fue comprobado sobre superficies claras y sobre el hero oscuro.
+- Las opciones principales adoptan la paleta compartida mediante píldoras con estado activo celeste, acento teal y áreas de interacción de al menos 48 px.
