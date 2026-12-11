@@ -21,7 +21,7 @@ Incluye portada, introducción institucional, declaración destacada y accesos p
 
 ## Criterios de aceptación
 
-- Dado que una persona visita `/`, cuando termina la carga, entonces encuentra un `h1` con el nombre del servicio.
+- Dado que una persona visita `/`, cuando termina la carga, entonces encuentra un `h1` con el nombre «Centro de Recursos para la Evaluación de los Aprendizajes».
 - Dado que usa teclado, puede llegar y activar los accesos principales.
 - Dado un viewport móvil, el contenido no produce desplazamiento horizontal.
 - Dado un viewport móvil, el icono de la sección Nuestra labor conserva un contenedor compacto y no se extiende como una franja decorativa.

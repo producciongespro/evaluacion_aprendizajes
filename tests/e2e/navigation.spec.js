@@ -11,7 +11,7 @@ async function openMobileMenuIfNeeded(page) {
 test('navigates through the main public routes', async ({ page }) => {
   await page.goto('/');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(
-    /Evaluación de los Aprendizajes/,
+    'Centro de Recursos para la Evaluación de los Aprendizajes',
   );
   await expect(page).toHaveTitle('Evaluación de los Aprendizajes | MEP');
 

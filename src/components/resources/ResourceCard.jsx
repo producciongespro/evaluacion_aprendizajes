@@ -86,7 +86,7 @@ export function ResourceCard({ onPreviewPdf, resource }) {
         />
         {isUnavailable ? (
           <div className={circleClasses}>{circleTitle}</div>
-        ) : isPdf ? (
+        ) : isPdf && !resource.openInNewTab ? (
           <button
             className={clsx(
               circleClasses,
@@ -149,6 +149,7 @@ ResourceCard.propTypes = {
     category: PropTypes.string.isRequired,
     description: PropTypes.string.isRequired,
     fileType: PropTypes.oneOf(['pdf', 'web']).isRequired,
+    openInNewTab: PropTypes.bool,
     source: PropTypes.oneOf(['local', 'external']).isRequired,
     status: PropTypes.oneOf(['available', 'unavailable']),
     title: PropTypes.string.isRequired,

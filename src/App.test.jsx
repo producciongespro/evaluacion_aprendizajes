@@ -16,7 +16,7 @@ describe('App routes', () => {
     expect(
       screen.getByRole('heading', {
         level: 1,
-        name: /evaluación de los aprendizajes/i,
+        name: 'Centro de Recursos para la Evaluación de los Aprendizajes',
       }),
     ).toBeInTheDocument();
     const calificameLink = screen.getByRole('link', {

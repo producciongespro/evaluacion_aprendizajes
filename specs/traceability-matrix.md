@@ -6,7 +6,7 @@
 | --------- | --------------------- | ------------------------------------ | ---------------------------------- | --------------------------------------------------------- |
 | FR-001    | SPEC-001              | `HomePage`                           | RTL + Playwright                   | Paleta compartida aplicada; contenido pendiente           |
 | FR-002    | SPEC-002              | `ResourcesPage`, `ResourceCatalog`   | RTL + Playwright                   | Módulos circulares de orientaciones verificados           |
-| FR-003    | SPEC-002              | `ResourceCard`, `PdfPreviewModal`    | RTL + Playwright                   | PDF en modal, descarga y cierre verificados               |
+| FR-003    | SPEC-002              | `ResourceCard`, `PdfPreviewModal`    | RTL + Playwright                   | PDF en modal; evaluación sumativa en pestaña nueva      |
 | FR-004    | SPEC-004              | `App`, `SiteLayout`, `Header`        | RTL + Playwright                   | Navegación con paleta compartida verificada               |
 | FR-005    | SPEC-003              | `ContactPage`                        | RTL + Playwright                   | Paleta compartida y affordance verificados                |
 | FR-006    | SPEC-003              | `Footer`, `navigation.js`            | RTL + Playwright                   | Implementación parcial                                    |

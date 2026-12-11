@@ -28,6 +28,21 @@ describe('ResourceCatalog', () => {
     expect(screen.queryByText('Abrir documento')).not.toBeInTheDocument();
   });
 
+  it('opens the official summative assessment PDF outside the preview modal', () => {
+    render(<ResourceCatalog resources={resources} />);
+
+    const link = screen.getByRole('link', {
+      name: /abrir recurso externo: instrumento de evaluación sumativa/i,
+    });
+    expect(link).toHaveAttribute(
+      'href',
+      'https://ddc.mep.go.cr/deva/documentosyorientaciones/pdfs/lineamientos_tecnicos_del_instrumento_de_evaluacion_sumativa.pdf',
+    );
+    expect(link).toHaveAttribute('target', '_blank');
+    expect(link).toHaveAttribute('rel', 'noreferrer noopener');
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+  });
+
   it('shows an explicit empty state', () => {
     render(<ResourceCatalog resources={[]} />);
 

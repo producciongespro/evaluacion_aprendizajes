@@ -25,7 +25,8 @@ Incluye listado, tarjetas, metadatos básicos y apertura segura. No incluye carg
 
 - Dado el inventario aprobado, el catálogo presenta todos sus elementos una sola vez.
 - Cuando se activa un PDF local, su URL responde al archivo esperado.
-- Cuando se activa un PDF disponible, se abre un modal con vista previa embebida, botón de descarga con icono y botón de cierre con icono.
+- Cuando se activa un PDF que admite vista previa embebida, se abre un modal con descarga y cierre mediante iconos.
+- El PDF del instrumento de evaluación sumativa abre en una pestaña nueva porque el servidor del MEP bloquea su vista previa en otros sitios.
 - Cuando se abre un recurso externo en otra pestaña, el enlace aplica las medidas de seguridad definidas.
 - Todas las tarjetas tienen un nombre accesible y son operables con teclado.
 - La distribución se adapta a móvil, tableta y escritorio sin pérdida de información.

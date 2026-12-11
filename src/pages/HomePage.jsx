@@ -21,7 +21,7 @@ export function HomePage() {
                 Ministerio de Educación Pública
               </p>
               <h1 className="mt-3 text-4xl font-black tracking-tight text-slate-950 sm:text-5xl">
-                Evaluación de los Aprendizajes
+                Centro de Recursos para la Evaluación de los Aprendizajes
               </h1>
               <p className="mt-6 max-w-2xl text-lg leading-8 text-slate-700">
                 Orientamos los procesos de evaluación en las modalidades, ciclos
