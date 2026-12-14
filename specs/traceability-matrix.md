@@ -26,3 +26,12 @@
 | NFR-010   | SPEC-002/003          | Activos y enlaces                    | Pruebas + verificación HTTP        | PDF locales verificados; un externo marcado no disponible |
 
 Los estados describen evidencia disponible y no sustituyen la Definition of Done de cada especificación.
+
+## Evolución propuesta al monorepo (pendiente de aprobación)
+
+| Requisitos | Especificación | Evidencia prevista |
+| --- | --- | --- |
+| CAT-01 a CAT-03 | SPEC-006 | Recorrido editorial y validaciones de carga. |
+| API-01 a API-03 | SPEC-007 | Pruebas de contrato y acceso por perfil. |
+| PUB-01 a PUB-03 | SPEC-008 | Comparación pública y regresión de rutas y descargas. |
+| MIG-01 y MIG-02 | SPEC-009 | Conciliación de inventario, restauración y reversión en pruebas. |
