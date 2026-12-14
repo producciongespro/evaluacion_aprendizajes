@@ -28,7 +28,7 @@ Proporcionar un sitio moderno, accesible y mantenible para consultar informació
 ## Alcance de la primera versión
 
 - Inicio institucional.
-- Catálogo de documentos y orientaciones.
+- Catálogo público organizado en Documentos oficiales, Circulares, Recursos y Reglamentos, con compatibilidad para Orientaciones.
 - Información de contacto.
 - Navegación mediante rutas.
 - Enlaces institucionales y a servicios externos aprobados.
@@ -52,7 +52,7 @@ Proporcionar un sitio moderno, accesible y mantenible para consultar informació
 - `FR-001`: mostrar la identidad e información institucional.
 - `FR-002`: listar los documentos y orientaciones aprobados.
 - `FR-003`: abrir recursos locales y externos de forma segura y comprensible.
-- `FR-004`: permitir navegar entre Inicio, Orientaciones y Contacto.
+- `FR-004`: permitir navegar entre Inicio, Documentos oficiales, Circulares, Recursos, Reglamentos y Contacto, manteniendo el acceso directo a Orientaciones.
 - `FR-005`: mostrar teléfono y correo institucionales.
 - `FR-006`: mostrar enlaces institucionales aprobados.
 - `FR-007`: responder con una página 404 para rutas desconocidas.

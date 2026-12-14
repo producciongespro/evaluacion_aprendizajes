@@ -11,9 +11,9 @@ Permitir navegación consistente entre páginas y responder correctamente ante r
 ## Requisitos
 
 - Satisface `FR-004` y `FR-007`.
-- Deben existir `/`, `/orientaciones` y `/contacto`.
+- Deben existir `/`, `/orientaciones` y `/contacto`, más las cuatro rutas definidas en [SPEC-012](SPEC-012-apartados-publicos.md). Orientaciones se mantiene como acceso directo, no como opción principal.
 - El encabezado debe indicar la ubicación actual de forma accesible.
-- El menú móvil debe comunicar su estado abierto o cerrado.
+- El menú de celular y tableta comunica si está abierto o cerrado; en tableta distribuye los enlaces en dos columnas sin cambiar su orden de lectura.
 - Una ruta desconocida debe presentar una página 404 con enlace al inicio.
 - La navegación no debe depender de animaciones.
 
@@ -25,7 +25,7 @@ Permitir navegación consistente entre páginas y responder correctamente ante r
 - El menú puede abrirse, recorrerse y cerrarse con teclado.
 - Una URL desconocida muestra 404 y permite regresar al inicio.
 - La recarga directa de cada ruta funciona en el entorno de despliegue acordado.
-- El título del documento identifica Inicio, Orientaciones, Contacto o Página no encontrada según la ruta activa.
+- El título del documento identifica la página o el apartado activos, incluida la ruta de compatibilidad y la página no encontrada.
 
 ## Definition of Done particular
 

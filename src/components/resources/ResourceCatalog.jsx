@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { PdfPreviewModal } from './PdfPreviewModal';
 import { ResourceCard } from './ResourceCard';
 
-export function ResourceCatalog({ resources }) {
+export function ResourceCatalog({ resources, emptyMessage }) {
   const [previewResource, setPreviewResource] = useState(null);
 
   if (resources.length === 0) {
@@ -12,7 +12,7 @@ export function ResourceCatalog({ resources }) {
         className="rounded-xl border border-amber-200 bg-amber-50 p-5 text-amber-950"
         role="status"
       >
-        No hay recursos disponibles en este momento.
+        {emptyMessage ?? 'No hay recursos disponibles en este momento.'}
       </p>
     );
   }
@@ -38,4 +38,5 @@ export function ResourceCatalog({ resources }) {
 
 ResourceCatalog.propTypes = {
   resources: PropTypes.arrayOf(PropTypes.object).isRequired,
+  emptyMessage: PropTypes.string,
 };

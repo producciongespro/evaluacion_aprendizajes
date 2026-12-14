@@ -15,11 +15,7 @@ test('navigates through the main public routes', async ({ page }) => {
   );
   await expect(page).toHaveTitle('Evaluación de los Aprendizajes | MEP');
 
-  await openMobileMenuIfNeeded(page);
-  await page
-    .getByRole('link', { name: 'Orientaciones', exact: true })
-    .first()
-    .click();
+  await page.goto('/orientaciones');
   await expect(page).toHaveURL(/\/orientaciones$/);
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(
     /Documentos y orientaciones/,

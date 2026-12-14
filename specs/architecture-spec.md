@@ -22,12 +22,16 @@ Aprobada.
 
 ## Rutas previstas
 
-| Ruta             | Página        | Especificación |
-| ---------------- | ------------- | -------------- |
-| `/`              | Inicio        | `SPEC-001`     |
-| `/orientaciones` | Catálogo      | `SPEC-002`     |
-| `/contacto`      | Contacto      | `SPEC-003`     |
-| `*`              | No encontrada | `SPEC-004`     |
+| Ruta                  | Página                                | Especificación |
+| --------------------- | ------------------------------------- | -------------- |
+| `/`                   | Inicio                                | `SPEC-001`     |
+| `/orientaciones`      | Catálogo anterior, por compatibilidad | `SPEC-002`     |
+| `/official-documents` | Documentos oficiales                  | `SPEC-012`     |
+| `/circulars`          | Circulares                            | `SPEC-012`     |
+| `/resources`          | Recursos                              | `SPEC-012`     |
+| `/regulations`        | Reglamentos                           | `SPEC-012`     |
+| `/contacto`           | Contacto                              | `SPEC-003`     |
+| `*`                   | No encontrada                         | `SPEC-004`     |
 
 La estrategia de historial y la configuración del servidor se deben verificar antes del despliegue. Si el servidor no admite fallback de SPA, se documentará y aprobará una alternativa.
 
@@ -120,11 +124,11 @@ Los campos obligatorios y sus reglas se detallan en `content-spec.md`.
 
 **Estado: Borrador para revisión.** La arquitectura frontend descrita arriba sigue vigente para la versión actual. No se autoriza mover archivos, introducir dependencias ni desplegar con este borrador.
 
-| Aplicación | Responsabilidad propuesta |
-| --- | --- |
-| `app/` | Conservar el frontend React. Consultar recursos publicados sin inicio de sesión. |
-| `admin/` | Permitir al Departamento de Evaluación gestionar el catálogo mediante cuentas y permisos, sin editar código. |
-| `api/` | Reunir persistencia, permisos y reglas del ciclo editorial. Separar datos públicos, borradores e historial. |
+| Aplicación | Responsabilidad propuesta                                                                                    |
+| ---------- | ------------------------------------------------------------------------------------------------------------ |
+| `app/`     | Conservar el frontend React. Consultar recursos publicados sin inicio de sesión.                             |
+| `admin/`   | Permitir al Departamento de Evaluación gestionar el catálogo mediante cuentas y permisos, sin editar código. |
+| `api/`     | Reunir persistencia, permisos y reglas del ciclo editorial. Separar datos públicos, borradores e historial.  |
 
 OLCOMEP sirve de referencia para la separación, no como plantilla para copiar sin revisión. La tecnología de la API, la base de datos, el almacenamiento y la autenticación se decidirán tras validar infraestructura con GESPRO. El sistema heredado `app/` se preserva. La migración será incremental y se comprobará la paridad pública antes de cambiar la fuente del catálogo.
 

@@ -45,7 +45,7 @@ export function PdfPreviewModal({ resource, onClose }) {
       }}
     >
       <section
-        className="flex h-[88vh] w-full max-w-6xl flex-col overflow-hidden rounded-lg bg-white shadow-2xl"
+        className="flex h-[calc(100dvh-1.5rem)] w-full sm:h-[88dvh] max-w-6xl flex-col overflow-hidden rounded-lg bg-white shadow-2xl"
         role="dialog"
         aria-modal="true"
         aria-labelledby="pdf-preview-title"

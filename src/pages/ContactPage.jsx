@@ -2,7 +2,7 @@ import { Mail, Phone } from 'lucide-react';
 
 export function ContactPage() {
   return (
-    <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6">
+    <section className="mx-auto max-w-7xl px-4 py-9 sm:px-6 sm:py-12 xl:py-16">
       <div className="max-w-4xl">
         <div className="inline-flex size-14 items-center justify-center rounded-full border-[5px] border-learning-sky-600 bg-white text-learning-sky-800 shadow-sm">
           <Mail size={27} strokeWidth={1.7} aria-hidden="true" />

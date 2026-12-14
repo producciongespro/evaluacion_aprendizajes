@@ -1,6 +1,8 @@
+import { catalogSections } from './catalogSections';
+
 export const navigationItems = [
   { label: 'Inicio', to: '/' },
-  { label: 'Orientaciones', to: '/orientaciones' },
+  ...catalogSections,
   { label: 'Contacto', to: '/contacto' },
 ];
 
@@ -15,6 +17,9 @@ export const externalNavigationItems = [
 export const routeTitles = {
   '/': 'Evaluación de los Aprendizajes | MEP',
   '/orientaciones': 'Documentos y orientaciones | MEP',
+  ...Object.fromEntries(
+    catalogSections.map(({ to, label }) => [to, `${label} | MEP`]),
+  ),
   '/contacto': 'Contacto | Evaluación de los Aprendizajes',
   notFound: 'Página no encontrada | MEP',
 };

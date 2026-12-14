@@ -30,22 +30,22 @@ export function Header() {
         Saltar al contenido
       </a>
       <nav
-        className="mx-auto max-w-7xl px-4 py-4 sm:px-6 sm:py-5"
+        className="mx-auto max-w-7xl px-4 py-3 sm:px-6 sm:py-4 xl:py-5"
         aria-label="Navegación principal"
       >
         <div className="flex items-center justify-between gap-4">
-          <NavLink to="/" onClick={() => setIsOpen(false)}>
+          <NavLink to="/" className="min-w-0" onClick={() => setIsOpen(false)}>
             <img
               src={mepLogo}
               alt="Ministerio de Educación Pública de Costa Rica"
-              className="h-14 w-auto sm:h-16 lg:h-20"
+              className="h-auto max-h-11 w-auto max-w-full object-contain sm:max-h-16 xl:max-h-20"
             />
           </NavLink>
           <button
             type="button"
-            className="rounded-md p-3 text-brand-900 transition-colors hover:bg-brand-50 active:bg-brand-100 md:hidden"
+            className="inline-flex size-12 shrink-0 items-center justify-center rounded-md text-brand-900 transition-colors hover:bg-brand-50 active:bg-brand-100 xl:hidden"
             aria-expanded={isOpen}
-            aria-controls="main-navigation"
+            aria-controls="mobile-navigation"
             aria-label={isOpen ? 'Cerrar menú' : 'Abrir menú'}
             onClick={() => setIsOpen((current) => !current)}
           >
@@ -53,7 +53,7 @@ export function Header() {
           </button>
           <div
             id="main-navigation"
-            className="hidden items-center gap-1.5 rounded-xl border border-slate-100 bg-white/80 p-1 md:flex"
+            className="hidden items-center gap-1.5 rounded-xl border border-slate-100 bg-white/80 p-1 xl:flex"
           >
             {navigationItems.map((item) => (
               <NavLink key={item.to} to={item.to} className={linkClasses}>
@@ -78,37 +78,43 @@ export function Header() {
             ))}
           </div>
         </div>
-        {isOpen && (
-          <div className="mt-4 grid gap-1 border-t border-slate-200 pt-4 md:hidden">
-            {navigationItems.map((item) => (
-              <NavLink
-                key={item.to}
-                to={item.to}
-                className={linkClasses}
-                onClick={() => setIsOpen(false)}
-              >
-                {item.label}
-              </NavLink>
-            ))}
-            {externalNavigationItems.map((item) => (
-              <a
-                key={item.url}
-                href={item.url}
-                className={externalLinkClasses}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`${item.label} (abre en una pestaña nueva)`}
-                onClick={() => setIsOpen(false)}
-              >
-                <img
-                  src={calificameLogo}
-                  alt={item.imageAlt}
-                  className="h-12 w-auto object-contain"
-                />
-              </a>
-            ))}
-          </div>
-        )}
+        <div
+          id="mobile-navigation"
+          hidden={!isOpen}
+          className={
+            isOpen
+              ? 'mt-4 grid gap-1 border-t border-slate-200 pt-4 sm:grid-cols-2 xl:hidden'
+              : 'hidden'
+          }
+        >
+          {navigationItems.map((item) => (
+            <NavLink
+              key={item.to}
+              to={item.to}
+              className={linkClasses}
+              onClick={() => setIsOpen(false)}
+            >
+              {item.label}
+            </NavLink>
+          ))}
+          {externalNavigationItems.map((item) => (
+            <a
+              key={item.url}
+              href={item.url}
+              className={externalLinkClasses}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`${item.label} (abre en una pestaña nueva)`}
+              onClick={() => setIsOpen(false)}
+            >
+              <img
+                src={calificameLogo}
+                alt={item.imageAlt}
+                className="h-12 w-auto object-contain"
+              />
+            </a>
+          ))}
+        </div>
       </nav>
     </header>
   );

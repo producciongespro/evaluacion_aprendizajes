@@ -8,6 +8,8 @@ Implementada.
 
 Facilitar la consulta de documentos y enlaces sobre evaluación de los aprendizajes.
 
+La [SPEC-012](SPEC-012-apartados-publicos.md) organiza estas mismas entradas en cuatro apartados. La ruta de Orientaciones conserva el catálogo completo por compatibilidad.
+
 ## Alcance
 
 Incluye listado, tarjetas, metadatos básicos y apertura segura. No incluye carga administrativa, búsqueda avanzada ni edición en línea.

@@ -6,7 +6,7 @@
 | --------- | --------------------- | ------------------------------------ | ---------------------------------- | --------------------------------------------------------- |
 | FR-001    | SPEC-001              | `HomePage`                           | RTL + Playwright                   | Paleta compartida aplicada; contenido pendiente           |
 | FR-002    | SPEC-002              | `ResourcesPage`, `ResourceCatalog`   | RTL + Playwright                   | Módulos circulares de orientaciones verificados           |
-| FR-003    | SPEC-002              | `ResourceCard`, `PdfPreviewModal`    | RTL + Playwright                   | PDF en modal; evaluación sumativa en pestaña nueva      |
+| FR-003    | SPEC-002              | `ResourceCard`, `PdfPreviewModal`    | RTL + Playwright                   | PDF en modal; evaluación sumativa en pestaña nueva        |
 | FR-004    | SPEC-004              | `App`, `SiteLayout`, `Header`        | RTL + Playwright                   | Navegación con paleta compartida verificada               |
 | FR-005    | SPEC-003              | `ContactPage`                        | RTL + Playwright                   | Paleta compartida y affordance verificados                |
 | FR-006    | SPEC-003              | `Footer`, `navigation.js`            | RTL + Playwright                   | Implementación parcial                                    |
@@ -27,11 +27,17 @@
 
 Los estados describen evidencia disponible y no sustituyen la Definition of Done de cada especificación.
 
+## Reorganización de la vista pública
+
+| Requisitos                      | Especificación | Implementación                                         | Evidencia                                                                               |
+| ------------------------------- | -------------- | ------------------------------------------------------ | --------------------------------------------------------------------------------------- |
+| FR-002, FR-003, FR-004 y FR-009 | SPEC-012       | `catalogSections.js`, `ResourcesPage`, `App`, `Header` | Pruebas de rutas, clasificación, estado vacío y regresión de Orientaciones y del visor. |
+
 ## Evolución propuesta al monorepo (pendiente de aprobación)
 
-| Requisitos | Especificación | Evidencia prevista |
-| --- | --- | --- |
-| CAT-01 a CAT-03 | SPEC-006 | Recorrido editorial y validaciones de carga. |
-| API-01 a API-03 | SPEC-007 | Pruebas de contrato y acceso por perfil. |
-| PUB-01 a PUB-03 | SPEC-008 | Comparación pública y regresión de rutas y descargas. |
-| MIG-01 y MIG-02 | SPEC-009 | Conciliación de inventario, restauración y reversión en pruebas. |
+| Requisitos      | Especificación | Evidencia prevista                                               |
+| --------------- | -------------- | ---------------------------------------------------------------- |
+| CAT-01 a CAT-03 | SPEC-006       | Recorrido editorial y validaciones de carga.                     |
+| API-01 a API-03 | SPEC-007       | Pruebas de contrato y acceso por perfil.                         |
+| PUB-01 a PUB-03 | SPEC-008       | Comparación pública y regresión de rutas y descargas.            |
+| MIG-01 y MIG-02 | SPEC-009       | Conciliación de inventario, restauración y reversión en pruebas. |
