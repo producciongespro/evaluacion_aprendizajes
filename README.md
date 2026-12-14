@@ -48,3 +48,33 @@ Los comandos de instalación, desarrollo, compilación y pruebas se mantienen en
 ## Proceso
 
 Antes de implementar una funcionalidad, consultar `AGENTS.md`, `specs/spec-driven-dev.md` y la especificación correspondiente en `specs/features/`.
+
+## Prototipo local del panel y la API
+
+Solo para datos ficticios. No usa Entra ID ni una base de datos. Las pantallas de prueba son independientes de la vista pública real.
+
+```bash
+npm run prototype:build
+npm run prototype:start
+```
+
+Abrí `http://127.0.0.1:4178/admin` para crear y publicar un borrador o `http://127.0.0.1:4178/vista-prueba` para comprobar qué se ve públicamente. La API escucha solo en la máquina local y pierde los datos al detenerla. No debe desplegarse.
+
+Verificación: `npm run prototype:test` comprueba la API; `npm run prototype:test:browser` comprueba el recorrido en Chromium después de compilar.
+
+### Laboratorio de reemplazo de PDF en MySQL
+
+Usa una base y un volumen propios. No publica puertos de MySQL y no requiere credenciales institucionales. En PowerShell, para iniciar una copia nueva desde la raíz:
+
+```powershell
+$project = 'evaluacion-pdf-demo-' + [guid]::NewGuid().ToString('N').Substring(0,8)
+$env:EVAL_PDF_ROOT_PASSWORD = [guid]::NewGuid().ToString('N')
+$env:EVAL_PDF_PASSWORD = [guid]::NewGuid().ToString('N')
+docker compose -p $project -f compose.pdf-lab.yml up -d
+$env:EVAL_PDF_CONTAINER = docker compose -p $project -f compose.pdf-lab.yml ps -q db | ForEach-Object { docker inspect --format '{{.Name}}' $_ } | ForEach-Object { $_.TrimStart('/') }
+$env:PROTOTYPE_PORT = '4180'
+npm.cmd run prototype:build
+npm.cmd run prototype:start
+```
+
+En el panel local, la sección **Versiones de PDF** permite preparar y publicar una versión 2 de muestra. La vista pública de prueba descarga el PDF vigente desde una URL fija. La prueba de Chromium se ejecuta con `node admin-web/pdf-lab.browser.mjs` sobre un volumen nuevo; también reinicia ese contenedor para comprobar persistencia. Detené solo este proyecto con `docker compose -p $project -f compose.pdf-lab.yml stop` cuando terminés. No versionar claves ni desplegar el laboratorio.

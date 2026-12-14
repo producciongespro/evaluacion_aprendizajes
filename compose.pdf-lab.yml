@@ -1,0 +1,12 @@
+services:
+  db:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: ${EVAL_PDF_ROOT_PASSWORD:?Defina una clave local}
+      MYSQL_PASSWORD: ${EVAL_PDF_PASSWORD:?Defina una clave local}
+      MYSQL_USER: evaluacion_demo
+      MYSQL_DATABASE: evaluacion_pdf_demo
+    volumes:
+      - datos:/var/lib/mysql
+volumes:
+  datos:

@@ -7,6 +7,10 @@
     "node": ">=24.0.0"
   },
   "scripts": {
+    "prototype:build": "vite build --config admin-web/vite.prototype.config.mjs --configLoader runner",
+    "prototype:start": "node api/prototype.mjs",
+    "prototype:test": "node --test api/prototype.test.mjs",
+    "prototype:test:browser": "node admin-web/prototype.browser.mjs",
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",

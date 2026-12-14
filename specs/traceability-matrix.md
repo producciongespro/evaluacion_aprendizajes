@@ -35,3 +35,15 @@ Los estados describen evidencia disponible y no sustituyen la Definition of Done
 | API-01 a API-03 | SPEC-007 | Pruebas de contrato y acceso por perfil. |
 | PUB-01 a PUB-03 | SPEC-008 | Comparación pública y regresión de rutas y descargas. |
 | MIG-01 y MIG-02 | SPEC-009 | Conciliación de inventario, restauración y reversión en pruebas. |
+
+## Evidencia del primer incremento local
+
+| Requisitos | Especificación | Alcance de la evidencia |
+| --- | --- | --- |
+| CAT-01, CAT-02, API-01, PUB-03 | [SPEC-010](features/SPEC-010-prototipo-local.md) | Subconjunto local de borrador, publicación y visibilidad. Pruebas de API y Chromium. No valida autenticación institucional ni publicación en el sitio real. |
+
+## Segundo incremento: versiones de PDF
+
+| Requisitos | Especificación | Evidencia |
+| --- | --- | --- |
+| PDF-01, PDF-02 y PDF-03 | [SPEC-011](features/SPEC-011-versionado-pdf-docker.md) | SQL, descarga con URL estable y persistencia tras reiniciar MySQL verificados en el laboratorio. |

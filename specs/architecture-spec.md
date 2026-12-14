@@ -140,3 +140,7 @@ OLCOMEP sirve de referencia para la separación, no como plantilla para copiar s
 En la raíz de Evaluación de los Aprendizajes quedan `public-web/` (vista pública React), `admin-web/` (futuro panel editorial) y `api/` (futuro servidor y acceso a datos). Son carpetas hermanas, junto con `specs/`. Se mantiene `app/` como sitio heredado, sin moverlo ni sobrescribirlo. Los comandos de npm siguen ejecutándose desde la raíz y los archivos compilados quedan en `public-web/dist/`.
 
 CodeIgniter 4 es la referencia para la API, pendiente de confirmar con la institución. Las nuevas carpetas de panel y API todavía no contienen aplicaciones. La ubicación de los archivos en Git no cambia por sí misma las rutas públicas ni la URL de despliegue.
+
+### Prototipo local aprobado
+
+- [SPEC-010: Primer incremento local del catálogo](features/SPEC-010-prototipo-local.md) registra la prueba de borrador y publicación. No cambia las decisiones institucionales pendientes.
