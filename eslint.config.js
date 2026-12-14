@@ -8,6 +8,7 @@ export default [
     ignores: [
       'app/**',
       'dist/**',
+      'public-web/dist/**',
       'node_modules/**',
       'playwright-report/**',
       'test-results/**',
@@ -36,7 +37,7 @@ export default [
     },
   },
   {
-    files: ['src/**/*.test.{js,jsx}', 'src/test/**/*.{js,jsx}'],
+    files: ['public-web/src/**/*.test.{js,jsx}', 'public-web/src/test/**/*.{js,jsx}'],
     languageOptions: {
       globals: globals.vitest,
     },

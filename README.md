@@ -35,9 +35,15 @@ npm run build
 npm run test:e2e
 ```
 
-## Estructura heredada
+## Organización del repositorio
 
-El directorio `app/` contiene el sitio anterior y se conserva temporalmente como referencia. La nueva aplicación se encuentra en `src/`; no se debe modificar o eliminar el sitio heredado sin una especificación y autorización explícitas.
+- `public-web/`: vista pública en React. `npm run build` genera `public-web/dist/`.
+- `admin-web/`: espacio reservado para el panel editorial.
+- `api/`: espacio reservado para el servidor y los datos.
+- `app/`: sitio heredado, conservado sin cambios.
+- `specs/`: especificaciones y criterios de aceptación.
+
+Los comandos de instalación, desarrollo, compilación y pruebas se mantienen en la raíz. El nombre de la carpeta no cambia por sí solo las URLs públicas. Antes de publicar, verificar la base y el retorno de rutas en el servidor institucional.
 
 ## Proceso
 

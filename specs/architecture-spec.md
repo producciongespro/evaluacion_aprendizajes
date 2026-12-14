@@ -118,12 +118,12 @@ Los campos obligatorios y sus reglas se detallan en `content-spec.md`.
 
 ## Evolución propuesta: monorepo institucional
 
-**Estado: Borrador para revisión.** La arquitectura frontend descrita arriba sigue vigente para la versión actual. No se autoriza mover archivos, introducir dependencias ni desplegar con este borrador.
+**Estado: Borrador para revisión.** La arquitectura frontend descrita arriba sigue vigente para la versión actual. La reubicación de la vista pública fue autorizada en desarrollo; este borrador no autoriza instalar dependencias nuevas ni desplegar.
 
 | Aplicación | Responsabilidad propuesta |
 | --- | --- |
-| `app/` | Conservar el frontend React. Consultar recursos publicados sin inicio de sesión. |
-| `admin/` | Permitir al Departamento de Evaluación gestionar el catálogo mediante cuentas y permisos, sin editar código. |
+| `public-web/` | Frontend React reubicado. Consultar recursos publicados sin inicio de sesión. |
+| `admin-web/` | Permitir al Departamento de Evaluación gestionar el catálogo mediante cuentas y permisos, sin editar código. |
 | `api/` | Reunir persistencia, permisos y reglas del ciclo editorial. Separar datos públicos, borradores e historial. |
 
 OLCOMEP sirve de referencia para la separación, no como plantilla para copiar sin revisión. La tecnología de la API, la base de datos, el almacenamiento y la autenticación se decidirán tras validar infraestructura con GESPRO. El sistema heredado `app/` se preserva. La migración será incremental y se comprobará la paridad pública antes de cambiar la fuente del catálogo.
@@ -135,8 +135,8 @@ OLCOMEP sirve de referencia para la separación, no como plantilla para copiar s
 - [SPEC-008: Continuidad de la vista pública](features/SPEC-008-continuidad-vista-publica.md).
 - [SPEC-009: Migración y operación](features/SPEC-009-migracion-operacion.md).
 
-### Estructura de carpetas propuesta
+### Estructura de carpetas adoptada en desarrollo
 
-En la raíz de Evaluación de los Aprendizajes se verán `app/` (vista pública React), `admin/` (panel editorial) y `api/` (servidor y acceso a la base de datos). Las tres serán hermanas, junto con `specs/`; no se anidarán dentro de `app/`. CodeIgniter 4 es la opción de referencia para `api/`, basada en OLCOMEP y pendiente de validar con la infraestructura institucional.
+En la raíz de Evaluación de los Aprendizajes quedan `public-web/` (vista pública React), `admin-web/` (futuro panel editorial) y `api/` (futuro servidor y acceso a datos). Son carpetas hermanas, junto con `specs/`. Se mantiene `app/` como sitio heredado, sin moverlo ni sobrescribirlo. Los comandos de npm siguen ejecutándose desde la raíz y los archivos compilados quedan en `public-web/dist/`.
 
-Hoy `app/` contiene el sitio heredado. Su reutilización como nombre final exige una migración validada y autorización explícita: primero ensayar la vista React en una copia independiente y conservar el legado sin moverlo ni sobrescribirlo.
+CodeIgniter 4 es la referencia para la API, pendiente de confirmar con la institución. Las nuevas carpetas de panel y API todavía no contienen aplicaciones. La ubicación de los archivos en Git no cambia por sí misma las rutas públicas ni la URL de despliegue.

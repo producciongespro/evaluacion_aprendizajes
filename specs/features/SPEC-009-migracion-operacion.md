@@ -11,4 +11,6 @@ En ambiente de pruebas, conciliar el inventario con el catálogo anterior, compr
 
 ## Verificación previa de factibilidad
 
-Preparar una copia temporal con `app/`, `admin/` y `api/` al mismo nivel. Usar las dos últimas como marcadores de estructura, sin implementar servicios. Compilar React desde `app/`, ejecutar las pruebas de navegación y catálogo y comparar los siete PDFs de salida con los originales. Verificar acceso directo a Inicio, Orientaciones y Contacto, así como el enlace oficial de evaluación sumativa. Lo que funcione en local no sustituye la comprobación de la URL base, las reglas de rutas y los accesos en el servidor institucional. Mantener intacto el `app/` heredado hasta contar con esa validación y autorización.
+La organización en desarrollo usa `public-web/`, `admin-web/` y `api/` al mismo nivel. `app/` permanece como legado. En una copia temporal se verificaron la compilación, los siete PDF locales, las pruebas de componentes y la navegación en escritorio y móvil. Las carpetas reservadas para panel y API no contienen servicios.
+
+Antes de publicar, comprobar la URL base y las reglas de navegación en un ambiente institucional de pruebas. Verificar Inicio, Orientaciones, Contacto, los enlaces directos a documentos y el enlace oficial de evaluación sumativa. Esta verificación no autoriza un despliegue.

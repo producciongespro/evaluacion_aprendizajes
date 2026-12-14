@@ -1,3 +1,5 @@
+// @vitest-environment node
+import { fileURLToPath } from 'node:url';
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
@@ -19,7 +21,7 @@ describe('resources data', () => {
 
     expect(localResources).toHaveLength(7);
     localResources.forEach((resource) => {
-      const filePath = join(process.cwd(), 'public', resource.url);
+      const filePath = join(fileURLToPath(import.meta.url), '..', '..', '..', 'public', resource.url);
       expect(existsSync(filePath), `${resource.url} should exist`).toBe(true);
     });
   });
